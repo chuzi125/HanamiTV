@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Hanami TV — The future is anime. Not everyone will pay.</title>
+<meta name="description" content="Hanami TV is a 24/7 free, ad-supported anime channel in development for audiences in the US, UK, Canada and Australia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff6f7; --bg2:#ffeef1; --ink:#2a1220; --muted:#6d4a5a; --line:#f0cfd8;
+  --card:#ffffff; --pink:#e75480; --pink-deep:#c22e5e; --plum:#24101e; --gold:#e9a13b;
+  --shadow:0 18px 50px rgba(120,30,70,.14);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#160b14;--bg2:#20101c;--ink:#fdeef2;--muted:#d8aebd;--line:#3d2233;--card:#21101d;--pink:#ff8fab;--pink-deep:#ff8fab;--shadow:0 18px 50px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,a{min-height:40px}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* view switch */
+.switchbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.switchbar .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.wordmark{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:1.25rem;letter-spacing:.02em;margin-right:auto;display:flex;align-items:center;gap:10px}
+.wordmark .jp{font-size:.95rem;color:var(--pink-deep);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--card)}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:.92rem;padding:8px 16px;border-radius:999px;cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--plum);color:#ffe3ec}
+@media (prefers-color-scheme:dark){.seg button[aria-selected="true"]{background:#ff8fab;color:#2a0f1e}}
+/* hero */
+.hero{position:relative;color:#fff;overflow:hidden;background:#1b0e1e}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(92deg,rgba(18,6,20,.88) 0%,rgba(18,6,20,.68) 42%,rgba(18,6,20,.08) 78%),linear-gradient(0deg,rgba(18,6,20,.72),transparent 45%)}
+.hero .wrap{position:relative;z-index:2;padding-top:76px;padding-bottom:84px}
+.onair{display:inline-flex;align-items:center;gap:9px;font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;background:rgba(20,6,18,.55);border:1px solid rgba(255,180,200,.45);padding:7px 14px;border-radius:999px}
+.onair i{width:9px;height:9px;border-radius:50%;background:#ff5c8a;box-shadow:0 0 0 5px rgba(255,92,138,.22);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(255,92,138,.28)}50%{box-shadow:0 0 0 8px rgba(255,92,138,.05)}}
+h1{font-family:"Shippori Mincho B1",serif;font-size:clamp(2.6rem,7vw,5.2rem);line-height:1.04;margin:26px 0 0;max-width:11ch;font-weight:800}
+h1 em{font-style:normal;color:#ffb3c8}
+.hero p.lede{font-size:clamp(1.05rem,2.4vw,1.3rem);max-width:56ch;color:#f6dbe4;margin:24px 0 0;font-weight:500}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:800;text-decoration:none;font-size:1rem;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn.primary{background:#ff7ba2;color:#2b0a1a}
+.btn.primary:hover{background:#ff95b5}
+.btn.ghost{background:rgba(20,6,18,.45);color:#ffe9f0;border-color:rgba(255,180,200,.55)}
+.hero-meta{margin-top:38px;display:flex;gap:10px;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#f3c6d4}
+.hero-meta span{border:1px solid rgba(255,180,200,.35);border-radius:999px;padding:5px 12px;background:rgba(20,6,18,.4)}
+/* sections */
+section{padding:72px 0}
+h2{font-family:"Shippori Mincho B1",serif;font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.12;margin:0 0 14px;max-width:22ch}
+.sub{color:var(--muted);max-width:66ch;font-size:1.06rem;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.stat{padding:26px 22px 26px 0;border-right:1px solid var(--line)}
+.stat+.stat{padding-left:22px}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:"Shippori Mincho B1",serif;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1;color:var(--pink-deep)}
+.stat span{display:block;margin-top:10px;color:var(--muted);font-size:.95rem;line-height:1.5}
+.footnote{color:var(--muted);font-size:.86rem;margin-top:16px;max-width:80ch}
+/* formats */
+.formats{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.frow{display:grid;grid-template-columns:110px 1fr 1.2fr;gap:28px;padding:34px 0;border-top:1px solid var(--line);align-items:start}
+.frow:first-of-type{margin-top:40px}
+.frow .no{font-family:"IBM Plex Mono",monospace;color:var(--pink-deep);font-weight:600;letter-spacing:.1em;padding-top:8px}
+.frow h3{font-family:"Shippori Mincho B1",serif;font-size:1.7rem;margin:0;line-height:1.2}
+.frow h3 small{display:block;font-family:"IBM Plex Mono",monospace;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:8px;font-weight:500}
+.frow p{margin:0;color:var(--muted);font-size:1.02rem}
+/* two audiences */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:44px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px;box-shadow:var(--shadow)}
+.panel.dark{background:var(--plum);color:#fdeef2;border-color:#3d2233}
+.panel h3{font-family:"Shippori Mincho B1",serif;font-size:1.65rem;margin:0 0 8px}
+.panel p{color:var(--muted);margin:0 0 18px}
+.panel.dark p{color:#d8aebd}
+.panel ul{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.panel li{padding-left:30px;position:relative}
+.panel li::before{content:"✿";position:absolute;left:0;color:var(--pink);font-size:1rem}
+.panel .btn{margin-top:26px}
+.btn.darkbtn{background:var(--plum);color:#ffe3ec}
+@media (prefers-color-scheme:dark){.btn.darkbtn{background:#ff8fab;color:#2a0f1e}}
+/* founder */
+.founder{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:36px;box-shadow:var(--shadow)}
+.monogram{width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffb3c8,#e75480 58%,#8e2149);color:#fff;display:grid;place-items:center;font-family:"Shippori Mincho B1",serif;font-size:2.1rem;font-weight:800;flex:none}
+.founder h3{font-family:"Shippori Mincho B1",serif;font-size:1.7rem;margin:0}
+.founder .role{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pink-deep);margin:6px 0 12px}
+.founder p{color:var(--muted);margin:0;max-width:68ch}
+/* closing */
+.closing{background:var(--plum);color:#fdeef2;text-align:left}
+.closing h2{color:#fff;max-width:18ch}
+.closing h2 em{font-style:normal;color:#ffb3c8}
+.closing .sub{color:#d8aebd}
+footer{padding:34px 0 44px;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+/* linkedin kit */
+.kit-intro{padding:56px 0 8px}
+.copycard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;margin:22px 0;box-shadow:var(--shadow)}
+.copycard header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.copycard h3{font-family:"Shippori Mincho B1",serif;font-size:1.4rem;margin:0;margin-right:auto}
+.where{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pink-deep)}
+.copybtn{border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit;font-weight:800;font-size:.9rem;padding:9px 18px;border-radius:999px;cursor:pointer}
+.copybtn:hover{border-color:var(--pink)}
+.copytext{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px;font-size:1rem;line-height:1.65;margin-top:14px}
+.note{color:var(--muted);font-size:.94rem;margin:12px 0 0}
+.checklist{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.checklist li{padding-left:32px;position:relative}
+.checklist li::before{content:"✿";position:absolute;left:0;color:var(--pink)}
+[hidden]{display:none!important}
+@media (max-width:860px){
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{border-right:0;padding:22px 14px 22px 0}
+  .stat:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
+  .frow{grid-template-columns:1fr;gap:8px;padding:28px 0}
+  .split{grid-template-columns:1fr}
+  .founder{grid-template-columns:1fr;padding:28px}
+  section{padding:52px 0}
+  .hero .wrap{padding-top:52px;padding-bottom:60px}
+  .hero img.bg{object-position:72% 50%}
+  .panel{padding:26px}
+  .copycard{padding:22px}
+}
+</style>
+</head>
+<body>
+
+<div class="switchbar">
+  <div class="wrap">
+    <div class="wordmark">Hanami TV <span class="jp">花見</span></div>
+    <div class="seg" role="tablist" aria-label="Choose view">
+      <button role="tab" id="tab-landing" aria-selected="true" aria-controls="view-landing">Landing page</button>
+      <button role="tab" id="tab-kit" aria-selected="false" aria-controls="view-kit">LinkedIn copy</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ LANDING PAGE ============ -->
+<main id="view-landing" role="tabpanel" aria-labelledby="tab-landing">
+
+  <header class="hero">
+    <img class="bg" src="assets/hanami-hero.webp" alt="Painted illustration of a cherry-blossom street at dusk, viewers gathered before glowing screens under a full moon">
+    <div class="wrap">
+      <span class="onair"><i></i> In development · Licensing conversations open</span>
+      <h1>The future is anime. <em>Not everyone will pay.</em></h1>
+      <p class="lede">Hanami TV is a 24/7 free, ad-supported anime channel being built for audiences in the US, UK, Canada and Australia — a legal home for the viewers subscription services leave behind, and a new revenue line for the catalogue they love.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="mailto:hello@atlaslocal.bond?subject=Hanami%20TV%20%E2%80%94%20licensing%20enquiry">Licensing enquiry</a>
+        <a class="btn ghost" href="#numbers">See the numbers</a>
+      </div>
+      <div class="hero-meta" aria-label="Channel formats">
+        <span>24/7 linear · FAST</span><span>On demand · AVOD</span><span>Short-form discovery</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="numbers">
+    <div class="wrap">
+      <h2>Free anime demand is spilling out of subscription.</h2>
+      <p class="sub">Anime is no longer niche, and it is no longer only paid. The audience has already moved — the legal, free, always-on channel for them has not been built yet. That is the piece Hanami TV is claiming.</p>
+      <div class="stats">
+        <div class="stat"><b>22%</b><span>of Americans watched anime in 2025 — up from 10% in 2020</span></div>
+        <div class="stat"><b>3.1T</b><span>views on TikTok's #anime, across 181.6 million videos</span></div>
+        <div class="stat"><b>~15M</b><span>viewers displaced when Crunchyroll ended its free tier on 1 January 2026</span></div>
+        <div class="stat"><b>1.5B</b><span>anime views on Netflix in 2025, watched by over half its subscribers</span></div>
+      </div>
+      <p class="footnote">Audience figures as cited in Hanami TV's licensing materials: US anime viewership 2020–2025; TikTok #anime totals; Crunchyroll free-tier closure, January 2026; Netflix anime viewing, 2025.</p>
+    </div>
+  </section>
+
+  <section class="formats">
+    <div class="wrap">
+      <h2>One channel, three ways in.</h2>
+      <p class="sub">Hanami — 花見, flower viewing — is named for gathering under the blossoms. The channel works the same way: always on, open to everyone, built around shared viewing rather than a paywall.</p>
+
+      <div class="frow">
+        <div class="no">01 / LINEAR</div>
+        <h3>Always on<small>FAST · 24/7 scheduled channel</small></h3>
+        <p>A programmed, lean-back anime channel that never sleeps. Curated blocks by era, genre and mood — the way broadcast television always worked, rebuilt for connected TV and free streaming platforms.</p>
+      </div>
+      <div class="frow">
+        <div class="no">02 / ON DEMAND</div>
+        <h3>Watch your way<small>AVOD · Free with ads</small></h3>
+        <p>Completed series and catalogue seasons available on demand, free with advertising. No subscription, no account wall between a curious viewer and their first episode.</p>
+      </div>
+      <div class="frow">
+        <div class="no">03 / DISCOVERY</div>
+        <h3>Clips that convert<small>Short-form social</small></h3>
+        <p>Anime already lives on social media — trillions of views prove it. Licensed short-form clips turn that scrolling into viewing, sending audiences from a 30-second moment to the full series on Hanami.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Built for both sides of the screen.</h2>
+      <div class="split">
+        <div class="panel dark">
+          <h3>For studios &amp; licensors</h3>
+          <p>Catalogue that sits outside subscription exclusivity still has an audience. Hanami monetises it — legally, transparently, and without touching your premium windows.</p>
+          <ul>
+            <li>Non-exclusive licensing of completed catalogue titles</li>
+            <li>Existing English dub and subtitle versions welcomed</li>
+            <li>Territory-respecting runs for the US, UK, Canada &amp; Australia</li>
+            <li>Revenue-share structures with clear, regular reporting</li>
+            <li>Brand-safe presentation — your titles, treated properly</li>
+          </ul>
+          <a class="btn primary" href="mailto:hello@atlaslocal.bond?subject=Hanami%20TV%20%E2%80%94%20catalogue%20licensing">Talk to us about your catalogue</a>
+        </div>
+        <div class="panel">
+          <h3>For viewers</h3>
+          <p>You should not need three subscriptions to watch the shows everyone is talking about. Hanami is free, legal, and always on.</p>
+          <ul>
+            <li>Free to watch — supported by advertising, not a paywall</li>
+            <li>A channel that is simply on, whenever you are</li>
+            <li>Beloved catalogue series alongside new discoveries</li>
+            <li>Clips and moments that lead somewhere worth watching</li>
+          </ul>
+          <a class="btn darkbtn" href="mailto:hello@atlaslocal.bond?subject=Hanami%20TV%20%E2%80%94%20launch%20updates">Get launch updates</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="founder">
+        <div class="monogram" aria-hidden="true">花</div>
+        <div>
+          <h3>Chukwuma Anthony</h3>
+          <p class="role">Founder, Hanami TV</p>
+          <p>Hanami TV starts from a simple observation: anime won the culture, but the business still assumes everyone will pay for it. They won't — and the viewers who won't are not pirates to be chased, they are an audience to be served. Hanami exists to serve them legally, and to make sure the studios behind the work share in the value.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <h2>Don't forbid free streaming. <em>Monetise it.</em></h2>
+      <p class="sub">If you hold catalogue that could be earning from the free audience — or you simply want to watch when we launch — we'd like to hear from you.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="mailto:hello@atlaslocal.bond?subject=Hanami%20TV%20%E2%80%94%20licensing%20enquiry">hello@atlaslocal.bond</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>Hanami TV 花見 — a 24/7 free anime channel, in development.</span>
+      <span>US · UK · Canada · Australia</span>
+    </div>
+  </footer>
+</main>
+
+<!-- ============ LINKEDIN COPY KIT ============ -->
+<main id="view-kit" role="tabpanel" aria-labelledby="tab-kit" hidden>
+  <div class="wrap">
+    <div class="kit-intro">
+      <h2>LinkedIn copy, ready to paste.</h2>
+      <p class="sub">Everything a licensor checks before replying: a headline that says what you're building, an About section with the thesis and the numbers, and an experience entry that stands on its own. Tap Copy on each block and paste it into the matching LinkedIn field.</p>
+    </div>
+
+    <article class="copycard">
+      <header><h3>Headline</h3><span class="where">Profile → Headline</span><button class="copybtn" data-copy>Copy</button></header>
+      <div class="copytext">Founder, Hanami TV | Building a 24/7 free anime channel (FAST/AVOD) for the US, UK, Canada &amp; Australia</div>
+      <p class="note">Shorter alternative if you prefer: <em>Founder, Hanami TV — the future is anime, not everyone will pay</em></p>
+    </article>
+
+    <article class="copycard">
+      <header><h3>About</h3><span class="where">Profile → About</span><button class="copybtn" data-copy>Copy</button></header>
+      <div class="copytext">The future is anime. Not everyone will pay.
+
+I'm building Hanami TV — a 24/7 free, ad-supported anime channel (FAST linear + AVOD on demand, with short-form social discovery) for audiences in the US, UK, Canada and Australia.
+
+The numbers behind it:
+• 22% of Americans watched anime in 2025, up from 10% in 2020
+• TikTok's #anime sits at 3.1 trillion views across 181.6 million videos
+• Crunchyroll ending its free tier on 1 January 2026 displaced roughly 15 million viewers toward free, ad-supported viewing
+• Over half of Netflix's subscribers watched anime in 2025 — 1.5 billion views
+
+Subscription services serve the fans who pay. Nobody has built the legal, always-on home for everyone else — and completed catalogue titles sitting outside SVOD exclusivity are earning nothing from that audience.
+
+Hanami TV exists to close that gap: non-exclusive catalogue licensing, territory-respecting runs, revenue share with clear reporting, and brand-safe presentation for the studios behind the work.
+
+Currently in development and opening licensing conversations. If you hold anime catalogue that could be earning from the free audience, I'd like to talk.
+
+📩 hello@atlaslocal.bond</div>
+    </article>
+
+    <article class="copycard">
+      <header><h3>Experience entry</h3><span class="where">Profile → Experience → Add</span><button class="copybtn" data-copy>Copy</button></header>
+      <div class="copytext">Title: Founder
+Company: Hanami TV
+Location: Remote — serving US, UK, Canada &amp; Australia
+
+Building a 24/7 free, ad-supported anime channel: FAST linear programming, AVOD on-demand catalogue, and licensed short-form clips that convert social discovery into full-series viewing.
+
+Focused on non-exclusive licensing of completed catalogue titles with existing English dub/subtitle versions, revenue-share structures, and transparent reporting for rights holders.</div>
+      <p class="note">Set the start date to this month and tick “I am currently working in this role.” Create the Hanami TV company page first so the entry links to a real page with the blossom artwork as its banner.</p>
+    </article>
+
+    <article class="copycard">
+      <header><h3>Banner line</h3><span class="where">Profile &amp; company page banner</span><button class="copybtn" data-copy>Copy</button></header>
+      <div class="copytext">HANAMI TV 花見 — The future is anime. Not everyone will pay.
+24/7 free anime · FAST / AVOD · US · UK · Canada · Australia</div>
+      <p class="note">Use the hero artwork from the landing page as the banner image, with this line set over the dark left side.</p>
+    </article>
+
+    <article class="copycard">
+      <header><h3>Featured section</h3><span class="where">Profile → Featured</span><button class="copybtn" data-copy>Copy</button></header>
+      <div class="copytext">Hanami TV — the future is anime, not everyone will pay
+
+A 24/7 free, ad-supported anime channel in development for the US, UK, Canada and Australia. Licensing conversations open for completed catalogue titles.</div>
+      <p class="note">Link this to the Hanami landing page once it's live at its own address, and add the pitch deck as a document beneath it.</p>
+    </article>
+
+    <article class="copycard">
+      <header><h3>First post</h3><span class="where">Feed → Start a post</span><button class="copybtn" data-copy>Copy</button></header>
+      <div class="copytext">The future is anime. Not everyone will pay.
+
+22% of Americans watched anime in 2025 — double the share in 2020. TikTok's #anime has passed 3.1 trillion views. And when Crunchyroll ended its free tier this January, roughly 15 million viewers were pushed toward free, ad-supported viewing overnight.
+
+So where do they go? Right now, mostly nowhere legal.
+
+That's why I'm building Hanami TV: a 24/7 free anime channel — always-on linear programming, on-demand catalogue, and short-form clips that turn scrolling into watching. Free for viewers, revenue share for the studios whose catalogue deserves a second life outside subscription exclusivity.
+
+Licensing conversations are open. If you hold completed titles with English dub or subtitles, my inbox is open.
+
+花見 — flower viewing. Gathering under the blossoms, together. That's the channel.
+
+#Anime #FAST #AVOD #Streaming #Media</div>
+    </article>
+
+    <article class="copycard">
+      <header><h3>Before you send outreach</h3><span class="where">Profile checklist</span></header>
+      <ul class="checklist">
+        <li><strong>Headshot:</strong> clear, recent, plain background — this is the face a licensor puts to the email.</li>
+        <li><strong>Company page:</strong> create “Hanami TV” on LinkedIn with the banner artwork, the About text above, and the landing page as its website.</li>
+        <li><strong>Custom URL:</strong> claim linkedin.com/in/… with your name so the signature link looks deliberate.</li>
+        <li><strong>Contact info:</strong> add hello@atlaslocal.bond and the landing page under Contact info, visible to everyone.</li>
+        <li><strong>Open to:</strong> set “Providing services” or a custom button pointing at licensing enquiries — skip job-seeking signals.</li>
+      </ul>
+    </article>
+  </div>
+</main>
+
+<script>
+(function(){
+  var tabs=[document.getElementById('tab-landing'),document.getElementById('tab-kit')];
+  var views=[document.getElementById('view-landing'),document.getElementById('view-kit')];
+  function select(i){
+    tabs.forEach(function(t,j){t.setAttribute('aria-selected', i===j ? 'true':'false')});
+    views.forEach(function(v,j){v.hidden = i!==j});
+    window.scrollTo(0,0);
+  }
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){select(i)})});
+
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var card=btn.closest('.copycard');
+      var text=card.querySelector('.copytext').innerText.trim();
+      function done(){var old=btn.textContent;btn.textContent='Copied ✓';setTimeout(function(){btn.textContent=old},1800)}
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(function(){fallback()});
+      } else { fallback(); }
+      function fallback(){
+        var ta=document.createElement('textarea');
+        ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');done()}catch(e){btn.textContent='Select & copy manually'}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
